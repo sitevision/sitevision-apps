@@ -21,6 +21,12 @@ const SPAWN_PROPERTIES = {
   stdio: 'inherit',
 };
 
+const cleanupDevDist = () => {
+  if (fs.existsSync(properties.DIST_DIR_PATH)) {
+    fs.removeSync(properties.DIST_DIR_PATH);
+  }
+};
+
 (async function () {
   const manifest = properties.getManifest();
   if (!manifest.bundled) {
@@ -59,9 +65,14 @@ const SPAWN_PROPERTIES = {
         [SITEVISION_SCRIPTS_PATH, 'deploy', 'force'],
         SPAWN_PROPERTIES
       );
+
+      cleanupDevDist();
     }
   );
 
+  // NOTE: This shutdown hook is unreliable because spawn.sync blocks the event loop,
+  // preventing the async compiler.close() callback from completing on SIGINT.
+  // Do not depend on it for cleanup (which is why cleanupDevDist() is not called here).
   process.on('SIGINT', () => {
     compiler.close((err) => {
       if (err) {

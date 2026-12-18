@@ -7,7 +7,7 @@ import { questions } from '../config/setup-questions.js';
 (function () {
   let existingDevProperties;
   let setupQuestions = questions.filter(
-    (q) => !['type', 'description', 'author'].includes(q.name)
+    (q) => !['type', 'useI18n', 'description', 'author'].includes(q.name)
   );
 
   try {
@@ -18,6 +18,16 @@ import { questions } from '../config/setup-questions.js';
 
   if (existingDevProperties) {
     setupQuestions = setupQuestions.map((question) => {
+      if (question.name === 'addSigningCredentials') {
+        return {
+          ...question,
+          default: Boolean(
+            existingDevProperties.signUsername ||
+              existingDevProperties.certificateName
+          ),
+        };
+      }
+
       if (existingDevProperties[question.name]) {
         return {
           ...question,
@@ -38,6 +48,8 @@ import { questions } from '../config/setup-questions.js';
         addonName,
         username,
         password,
+        signUsername,
+        certificateName,
         useHTTPForDevDeploy,
       }) => {
         console.clear();
@@ -51,6 +63,8 @@ import { questions } from '../config/setup-questions.js';
               addonName,
               username,
               password,
+              signUsername,
+              certificateName,
               useHTTPForDevDeploy,
             },
             null,

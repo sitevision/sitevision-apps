@@ -1,7 +1,7 @@
 {
   "name": "@sitevision/eslint-config-typescript",
   "author": "Sitevision AB",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "main": "./index.js",
   "description": "Eslint config for Sitevision Apps using TypeScript",
   "license": "MIT",
@@ -14,13 +14,20 @@
     "url": "https://github.com/sitevision/sitevision-apps/issues"
   },
   "devDependencies": {
-    "eslint": "^8.57.0"
+    "eslint": "^8.57.0",
+    "typescript": "^6.0.3"
   },
   "peerDependencies": {
-    "eslint": "^8.57.0"
+    "eslint": "^8.57.0",
+    "typescript": ">=4.8.4 <6.1.0"
+  },
+  "peerDependenciesMeta": {
+    "typescript": {
+      "optional": true
+    }
   },
   "dependencies": {
-    "@typescript-eslint/eslint-plugin": "^5.62.0",
-    "@typescript-eslint/parser": "^5.62.0"
+    "@typescript-eslint/eslint-plugin": "^8.70.0",
+    "@typescript-eslint/parser": "^8.70.0"
   }
 }

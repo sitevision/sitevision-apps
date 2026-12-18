@@ -1306,6 +1306,12 @@ export interface NodeTypeUtil extends NodeTypeUtilConstants {
   MCP_SERVER_TYPE: "sv:mcpServer";
 
   /**
+   * The primary node type name for the MCP server repository type.
+   * @since Sitevision 2026.05.1
+   */
+  MCP_SERVER_REPOSITORY_TYPE: "sv:mcpServerRepository";
+
+  /**
    * The primary node type name for the MCP server custom module type.
    * @since Sitevision 2026.05.1
    */
@@ -1316,6 +1322,18 @@ export interface NodeTypeUtil extends NodeTypeUtilConstants {
    * @since Sitevision 2026.05.1
    */
   MARKETPLACE_MCP_SERVER_CUSTOM_MODULE_TYPE: "sv:marketplaceMcpServerCustomModule";
+
+  /**
+   * The primary node type name for the theme type.
+   * @since Sitevision 2026.09.2
+   */
+  THEME_TYPE: "sv:theme";
+
+  /**
+   * The primary node type name for the theme repository type.
+   * @since Sitevision 2026.09.2
+   */
+  THEME_REPOSITORY_TYPE: "sv:themeRepository";
 
   /**
    * Checks if a node is a layout.

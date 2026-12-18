@@ -6,6 +6,7 @@ export default {
   isAdmin: () => {},
   addAdmin: () => {},
   getMembers: () => {},
+  getTotalMemberCount: () => {},
   isMember: () => {},
   addMember: () => {},
   removeMember: () => {},
@@ -21,6 +22,7 @@ export default {
   getProfileImagesFolder: () => {},
   getProfileImage: () => {},
   setProfileImage: () => {},
+  removeProfileImage: () => {},
   setLocale: () => {},
   getCollaborationGroup: () => {},
 };

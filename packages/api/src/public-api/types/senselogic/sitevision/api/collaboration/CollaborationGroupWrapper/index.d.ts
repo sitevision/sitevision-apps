@@ -4,6 +4,7 @@
 import type { Set } from "../../../../../java/util/Set";
 import type { Node } from "../../../../../javax/jcr/Node";
 
+import type { List } from "../../../../../java/util/List";
 import type { String } from "../../../../../java/lang/String";
 import type CollaborationGroupType from "../../../../../../server/CollaborationGroupType";
 
@@ -68,6 +69,41 @@ export type CollaborationGroupWrapper = Wrapper & {
    * @return the members of the wrapped collaboration group. Never null.
    */
   getMembers(): Set;
+
+  /**
+   * Gets a specific range of members of the wrapped collaboration group.
+   *
+   *  <p>
+   *     <em>Note!</em> Admins are also considered as members.
+   *  </p>
+   *
+   *  <p>
+   *     This method returns available members only, just like {@link #getMembers()}.
+   *  </p>
+   * @param aStart zero-based start index
+   * @param aCount max number of members to return
+   * @return the requested members of the wrapped collaboration group. Never null.
+   * @throws IllegalArgumentException if <code>aStart</code> is negative or <code>aCount</code> is not positive
+   * @since Sitevision 2026.09.2
+   */
+  getMembers(aStart: number, aCount: number): List;
+
+  /**
+   * Gets the total number of members of the wrapped collaboration group.
+   *
+   *  <p>
+   *     <em>Note!</em> Admins are also considered as members.
+   *  </p>
+   *
+   *  <p>
+   *     This method is optimized to count indexed memberships and does not resolve all member identities.
+   *     Hence the returned count can include members that are currently unavailable and therefore would not
+   *     be returned by {@link #getMembers()} or {@link #getMembers(int, int)}.
+   *  </p>
+   * @return the total number of indexed members of the wrapped collaboration group
+   * @since Sitevision 2026.09.2
+   */
+  getTotalMemberCount(): number;
 
   /**
    * Checks if a user identity is member of the wrapped collaboration group.
@@ -257,9 +293,15 @@ export type CollaborationGroupWrapper = Wrapper & {
    *  </p>
    *
    *  <p>
+   *     Passing <code>null</code> will clear the current profile image and reset the crop configuration,
+   *     causing the wrapped collaboration group to fall back to default profile image behaviour (null supported since Sitevision 2026.08.1).
+   *  </p>
+   *
+   *  <p>
    *     <strong>Model note!</strong> A profile image must be a Node of type <code>sv:image</code>
    *     and a child of the <em>profile images folder</em> of the wrapped collaboration group.
    *     The profile images folder is available via {@link #getProfileImagesFolder()}.
+   *     This model requirement does not apply when passing <code>null</code>.
    *  </p>
    *
    *  <p>
@@ -272,6 +314,31 @@ export type CollaborationGroupWrapper = Wrapper & {
    * @since Sitevision 4.5.3
    */
   setProfileImage(aProfileImage: Node): boolean;
+
+  /**
+   * Removes a profile image of the wrapped collaboration group.
+   *
+   *  <p>
+   *     If the supplied profile image is currently active, the active profile image reference
+   *     and crop configuration will be cleared before the image is removed.
+   *  </p>
+   *
+   *  <p>
+   *     <strong>Model note!</strong> The supplied profile image must be a Node of type <code>sv:image</code>
+   *     and a child of the <em>profile images folder</em> of the wrapped collaboration group.
+   *     The profile images folder is available via {@link #getProfileImagesFolder()}.
+   *  </p>
+   *
+   *  <p>
+   *     <strong>Permission note!</strong> Current user must have
+   *     {@link senselogic.sitevision.api.security.PermissionUtil.Permission#MANAGE_COLLABORATION_GROUP}
+   *     on the wrapped collaboration group in order to remove the profile image.
+   *  </p>
+   * @param aProfileImage the profile image to remove
+   * @return true if the remove operation succeeded, false otherwise
+   * @since Sitevision 2026.08.1
+   */
+  removeProfileImage(aProfileImage: Node): boolean;
 
   /**
    * Alters the render Locale used by the wrapped collaboration group.

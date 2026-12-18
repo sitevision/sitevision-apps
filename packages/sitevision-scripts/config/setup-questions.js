@@ -36,6 +36,13 @@ export const questions = [
     when: (answers) => 'web-react' === answers.type,
   },
   {
+    name: 'useI18n',
+    message: 'Use i18n?',
+    type: 'confirm',
+    default: true,
+    when: (answers) => /web-react|widget-react/.test(answers.type),
+  },
+  {
     name: 'domain',
     message: 'Development domain (www.example.com)',
   },
@@ -63,6 +70,22 @@ export const questions = [
     name: 'password',
     type: 'password',
     message: 'Password for development site',
+  },
+  {
+    name: 'addSigningCredentials',
+    message: 'Do you want to add signing credentials?',
+    type: 'confirm',
+    default: false,
+  },
+  {
+    name: 'signUsername',
+    message: 'Username for developer.sitevision.se',
+    when: (answers) => answers.addSigningCredentials,
+  },
+  {
+    name: 'certificateName',
+    message: 'Certificate for developer.sitevision.se',
+    when: (answers) => answers.addSigningCredentials,
   },
   {
     name: 'useHTTPForDevDeploy',
