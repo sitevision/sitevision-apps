@@ -87,6 +87,24 @@ export interface JSONSchema {
   default?: JSONValue;
 }
 
+type ResponseSchemaValue =
+  | JSONPrimitive
+  | readonly ResponseSchemaValue[]
+  | { readonly [keyword: string]: ResponseSchemaValue };
+
+/**
+ * A JSON schema for a structured response. The root must describe an object.
+ * When `type` is omitted, an object keyword can identify the root type.
+ */
+export type ResponseSchema = Record<string, ResponseSchemaValue> & {
+  type?: 'object';
+} & (
+    | { type: 'object' }
+    | { properties: Record<string, ResponseSchemaValue> }
+    | { required: readonly string[] }
+    | { additionalProperties: boolean | Record<string, ResponseSchemaValue> }
+  );
+
 /**
  * The JSON schema used to define tool parameters.
  */
@@ -133,6 +151,20 @@ export interface ToolResult {
 export type MaxToolExecutionRounds = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
 
 /**
+ * Requested reasoning effort for models that support it. Use `default` to
+ * preserve the provider's default behavior.
+ */
+export type ReasoningEffort =
+  | 'default'
+  | 'none'
+  | 'minimal'
+  | 'low'
+  | 'medium'
+  | 'high'
+  | 'xhigh'
+  | 'max';
+
+/**
  * Options for generating text using an AI model.
  */
 export interface GenerateTextOptions {
@@ -166,6 +198,20 @@ export interface GenerateTextOptions {
    * Higher values promote more diverse output.
    */
   frequencyPenalty?: number;
+
+  /**
+   * The reasoning effort to request from a supported model.
+   *
+   * @since Sitevision 2027.01.1
+   */
+  reasoningEffort?: ReasoningEffort;
+
+  /**
+   * The JSON schema to use for structured output from a supported model.
+   *
+   * @since Sitevision 2027.01.1
+   */
+  responseSchema?: ResponseSchema;
 
   /**
    * Tools that the model may invoke during generation.
@@ -257,6 +303,20 @@ export interface StreamTextOptions {
    * Higher values promote more diverse output.
    */
   frequencyPenalty?: number;
+
+  /**
+   * The reasoning effort to request from a supported model.
+   *
+   * @since Sitevision 2027.01.1
+   */
+  reasoningEffort?: ReasoningEffort;
+
+  /**
+   * The JSON schema to use for structured output from a supported model.
+   *
+   * @since Sitevision 2027.01.1
+   */
+  responseSchema?: ResponseSchema;
 
   /**
    * Tools that the model may invoke during generation.
