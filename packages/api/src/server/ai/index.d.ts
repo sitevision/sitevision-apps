@@ -122,6 +122,13 @@ export interface ToolDefinition {
   name: string;
   description: string;
   parameters: ToolParametersSchema;
+  /**
+   * Requests strict enforcement of the tool's input schema by the provider.
+   * Set to `false` to disable strict mode or omit to use the provider's default.
+   *
+   * @since Sitevision 2027.01.1
+   */
+  strict?: boolean;
   execute: (parameters: any) => unknown;
 }
 
@@ -143,6 +150,10 @@ export interface ToolResult {
   toolCallId: string;
   toolName: string;
   result: JSONValue;
+  /**
+   * Structured output available only for MCP tools that return structured content.
+   */
+  structuredContent?: JSONValue;
 }
 
 /**
@@ -223,6 +234,13 @@ export interface GenerateTextOptions {
    * Valid values are integers between 1 and 10. Default is 5.
    */
   maxToolExecutionRounds?: MaxToolExecutionRounds;
+
+  /**
+   * Whether to save tool calls and their results in chat memory for later
+   * turns. Defaults to `true` and only applies when chat memory is enabled.
+   * With `false`, the model can still use tool results during this request.
+   */
+  persistToolMessages?: boolean;
 }
 
 /**
@@ -328,6 +346,13 @@ export interface StreamTextOptions {
    * Valid values are integers between 1 and 10. Default is 5.
    */
   maxToolExecutionRounds?: MaxToolExecutionRounds;
+
+  /**
+   * Whether to save tool calls and their results in chat memory for later
+   * turns. Defaults to `true` and only applies when chat memory is enabled.
+   * With `false`, the model can still use tool results during this request.
+   */
+  persistToolMessages?: boolean;
 
   /**
    * Callback function that is triggered for each received token.

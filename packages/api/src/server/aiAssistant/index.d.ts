@@ -106,6 +106,13 @@ export type AskAssistantOptions = {
    * Valid values are integers between 1 and 10. Default is 5.
    */
   maxToolExecutionRounds?: MaxToolExecutionRounds;
+
+  /**
+   * Whether to save tool calls and their results in chat memory for later
+   * turns. Defaults to `true` and only applies when chat memory is enabled.
+   * With `false`, the model can still use tool results during this request.
+   */
+  persistToolMessages?: boolean;
 };
 
 export type AskLLMOptions = {
@@ -159,6 +166,13 @@ export type AskLLMOptions = {
    * Valid values are integers between 1 and 10. Default is 5.
    */
   maxToolExecutionRounds?: MaxToolExecutionRounds;
+
+  /**
+   * Whether to save tool calls and their results in chat memory for later
+   * turns. Defaults to `true` and only applies when chat memory is enabled.
+   * With `false`, the model can still use tool results during this request.
+   */
+  persistToolMessages?: boolean;
 };
 
 export type KnowledgeEntry = {
