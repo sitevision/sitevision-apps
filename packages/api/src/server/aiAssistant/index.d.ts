@@ -2,6 +2,8 @@ import type { Node } from '../../types/javax/jcr/Node';
 import type {
   MaxToolExecutionRounds,
   Message,
+  ReasoningEffort,
+  ResponseSchema,
   StreamFinishResult,
   ToolCall,
   ToolDefinition,
@@ -81,6 +83,20 @@ export type AskAssistantOptions = {
   frequencyPenalty?: number;
 
   /**
+   * The reasoning effort to request from a supported model.
+   *
+   * @since Sitevision 2027.01.1
+   */
+  reasoningEffort?: ReasoningEffort;
+
+  /**
+   * The JSON schema to use for structured output from a supported model.
+   *
+   * @since Sitevision 2027.01.1
+   */
+  responseSchema?: ResponseSchema;
+
+  /**
    * Tools that the model may invoke during generation.
    */
   tools?: ReadonlyArray<ToolDefinition>;
@@ -118,6 +134,20 @@ export type AskLLMOptions = {
    * Penalizes the model for using the same tokens repeatedly. A higher value reduces the likelihood of repeating the same phrases, promoting more diverse language usage.
    */
   frequencyPenalty?: number;
+
+  /**
+   * The reasoning effort to request from a supported model.
+   *
+   * @since Sitevision 2027.01.1
+   */
+  reasoningEffort?: ReasoningEffort;
+
+  /**
+   * The JSON schema to use for structured output from a supported model.
+   *
+   * @since Sitevision 2027.01.1
+   */
+  responseSchema?: ResponseSchema;
 
   /**
    * Tools that the model may invoke during generation.
