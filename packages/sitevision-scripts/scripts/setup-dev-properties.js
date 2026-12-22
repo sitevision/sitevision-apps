@@ -6,7 +6,9 @@ import { questions } from '../config/setup-questions.js';
 
 (function () {
   let existingDevProperties;
-  let setupQuestions = questions.filter((q) => !['type', 'useI18n', 'createTestFiles'].includes(q.name));
+  let setupQuestions = questions.filter(
+    (q) => !['type', 'useI18n', 'createTestFiles', 'description', 'author'].includes(q.name)
+  );
 
   try {
     existingDevProperties = properties.getDevProperties();
