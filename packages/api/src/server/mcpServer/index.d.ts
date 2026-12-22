@@ -1,4 +1,9 @@
-import type { JSONSchema, JSONValue, Message, ToolParametersSchema } from '../ai';
+import type {
+  JSONSchema,
+  JSONValue,
+  Message,
+  ToolParametersSchema,
+} from '../ai';
 
 /**
  * A text content item returned from a tool.
@@ -26,6 +31,13 @@ export interface MCPToolInputSchema extends ToolParametersSchema {
 export interface MCPToolRegistration {
   description: string;
   inputSchema: MCPToolInputSchema;
+  /**
+   * Requests strict enforcement of the tool's input schema by the provider.
+   * Set to `false` to disable strict mode or omit to use the provider's default.
+   *
+   * @since Sitevision 2027.01.1
+   */
+  strict?: boolean;
   /**
    * JSON schema used to validate structuredContent in successful tool results.
    */
